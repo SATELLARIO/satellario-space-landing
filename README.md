@@ -11,35 +11,38 @@ Deployed via GitHub Pages from the `master` branch root.
 ## Contents
 
 ```
-index.html   — Fully self-contained landing page (no external dependencies)
-README.md    — This file
-CLAUDE.md    — AI assistant context (git-ignored)
+index.html     — Page markup: six scroll-driven parallax scenes + contact dialogs
+styles.css     — Layout, type, witness marks, responsive rules
+app.js         — Parallax engine (all state is a pure function of scroll progress)
+privacy.html   — Privacy notice (EN / IT)
+assets/layers/ — Photographic layers per scene (scene / mid / near, 3840 px webp)
+assets/fonts/  — Space Grotesk + Space Mono (self-hosted woff2)
+assets/logo/   — Logo and favicons
+assets/og/     — Social preview image
 ```
 
-## Sections
+## Scenes
 
-1. **Hero** — Animated orbital globe with value proposition
-2. **Mission Brief** — Three-segment capability overview
-3. **Architecture** — Three core principles of on-orbit signal integrity
-4. **Live Intelligence** — Simulated real-time GNSS threat alert feed
-5. **Access** — Operator contact CTA
+1. **Cover** — Lake Como, a SATELLARIO node on the mast
+2. **Harbour** — "Your receiver can be lied to."
+3. **Ship bridge** — "The screen looks fine. The position is wrong."
+4. **Rooftop node** — "Terabytes in, one line of evidence out."
+5. **Night sky** — "Ground first. Orbit when it adds coverage."
+6. **Finale** — Host a pilot node / Partner or invest
 
 ## Technology
 
-- Pure HTML / CSS / JavaScript — no build step required
-- Space Grotesk + Space Mono (Google Fonts, bundled as blobs)
-- Animated orbital globe (SVG + CSS keyframes)
-- Live alert feed simulation (client-side JS)
-- Responsive: viewport meta + CSS `@media` overrides via `data-dc-tpl` selectors
-- Bundled format: assets base64+gzip compressed, unpacked at runtime
+- Plain HTML / CSS / JavaScript, no build step, no third-party requests
+- Fixed stage over a 900vh scroll track; scenes change with camera-tilt transitions
+- Three parallax planes per scene plus pointer parallax on fine pointers
+- Gold corner-bracket "witness marks" pinned to objects in the photos
+- Honours `prefers-reduced-motion` (crossfades instead of camera moves)
+- Screen-reader copy of the whole story in a visually hidden `<main>`
+- QA helpers: `?p=0.5&screenshot` renders a fixed scroll position
 
 ## Responsive Design
 
-Mobile support is added via CSS `@media` rules injected into `<head>` that override the bundled inline styles using `!important` and `data-dc-tpl` attribute selectors. The design is identical on desktop — only layout reflows at ≤ 768 px (tablet) and ≤ 480 px (phone).
-
-Key breakpoints:
-- **≤ 768 px** — nav links hidden, hero goes single-column, 3-col grids collapse, footer 2-col
-- **≤ 480 px** — footer single-column
+At ≤ 760 px the copy goes full-width and left-aligned, witness marks and the secondary header button are hidden, and the sample event record is shown inline. Marks are also hidden below 560 px viewport height.
 
 ## Brand
 
