@@ -42,7 +42,15 @@ assets/og/     — Social preview image
 
 ## Responsive Design
 
-At ≤ 760 px the copy goes full-width and left-aligned, witness marks and the secondary header button are hidden, and the sample event record is shown inline. Marks are also hidden below 560 px viewport height.
+The photographs are 16:9 and every scene is a stack of cut-outs, so narrower screens get a recomposed frame rather than a centre crop. At 16:10 and wider nothing below applies.
+
+- **Taller than 16:10**: `--pan` slides each plane so the subject of the photograph stays in frame (`-1` = right edge, `1` = left edge); `--zoom`, `--nudge` and `--rise` fine-tune it per scene in `styles.css`
+- **Upright or short screens**: the witness-mark plates hang above or below the brackets instead of beside them
+- **Phones, upright** (≤ 760 px): copy full width and left-aligned, foreground cut-outs scaled down, secondary header button hidden
+- **Phones, sideways** (≤ 500 px high): compact type and header, safe-area insets for the notch
+- **Tablets, upright**: larger type
+- Layout uses `svh` / `lvh`, and scroll progress is measured in CSS `vh`, so the collapsing mobile URL bar moves nothing. Rotating the device keeps the current scene
+- Marks are hidden in desktop windows 501 to 560 px high
 
 ## Brand
 
