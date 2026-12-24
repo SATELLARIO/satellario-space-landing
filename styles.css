@@ -48,7 +48,6 @@ a{color:inherit}
 .plane.missing img{visibility:hidden}
 .z-scene{z-index:1}.cover-title{z-index:2}.z-mid{z-index:3}.z-near{z-index:4}.copy{z-index:5}
 #s3 .z-near{z-index:3}#s3 .z-mid{z-index:4}
-.z-wipe{z-index:20;visibility:hidden}
 
 /* recomposition for viewports taller than 16:10: keep the subject of each photograph in frame */
 #s1 .z-scene{--pan:-.25}#s1 .z-mid{--pan:.12}#s1 .z-near{--pan:-.86}

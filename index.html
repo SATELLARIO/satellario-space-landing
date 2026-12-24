@@ -68,17 +68,17 @@
   <!-- s1 cover -->
   <section class="scene" id="s1" data-ink="light" aria-hidden="true">
     <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s1-scene-3840.webp" fetchpriority="high" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-mid" data-layer="mid" data-anchor="-1,1"><img src="assets/layers/s1-mid-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-near" data-layer="near" data-anchor="1,1"><img src="assets/layers/s1-near-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-pin="bottom" data-drop="below" style="--x:79.6%;--y:33.5%;--w:7.6%;--h:33.5%" aria-hidden="true"><i class="br"></i><span class="tag"><b>SATELLARIO node</b><span>listening to GPS L1 and Galileo E1</span></span></div></div>
+    <div class="plane z-mid" data-layer="mid" data-anchor="-1,1"><img src="assets/layers/s1-mid-3840.webp" fetchpriority="high" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-near" data-layer="near" data-anchor="1,1"><img src="assets/layers/s1-near-3840.webp" fetchpriority="high" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-pin="bottom" data-drop="below" style="--x:79.6%;--y:33.5%;--w:7.6%;--h:33.5%" aria-hidden="true"><i class="br"></i><span class="tag"><b>SATELLARIO node</b><span>listening to GPS L1 and Galileo E1</span></span></div></div>
     <h1 id="cover-title" class="cover-title" aria-hidden="true" data-qa="cover-title">SATELLARIO</h1>
     <p class="cover-line copy" aria-hidden="true" data-qa="cover-line">An independent witness for satellite navigation.</p>
   </section>
 
   <!-- s2 harbour -->
   <section class="scene" id="s2" data-ink="light" aria-hidden="true">
-    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s2-scene-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-drop="below" style="--x:51.5%;--y:51%;--w:16%;--h:20%" aria-hidden="true"><i class="br"></i><span class="tag"><b>Receiver on board</b><span>takes every signal at face value</span></span></div></div>
-    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img src="assets/layers/s2-mid-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img src="assets/layers/s2-near-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-scene" data-layer="scene"><img data-src="assets/layers/s2-scene-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-drop="below" style="--x:51.5%;--y:51%;--w:16%;--h:20%" aria-hidden="true"><i class="br"></i><span class="tag"><b>Receiver on board</b><span>takes every signal at face value</span></span></div></div>
+    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img data-src="assets/layers/s2-mid-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img data-src="assets/layers/s2-near-3840.webp" alt="" decoding="async" draggable="false"></div>
     <div class="copy pos-upper-left">
       <h2 id="h-s2" class="h2" aria-hidden="true">Your receiver can be lied to.</h2>
       <p aria-hidden="true">Jamming drowns the signal. Spoofing moves you somewhere you are not. Meaconing replays real signals late. Our nodes are built to catch all three where they happen.</p>
@@ -87,9 +87,9 @@
 
   <!-- s3 bridge, aperture -->
   <section class="scene" id="s3" data-ink="light" aria-hidden="true">
-    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s3-scene-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-near" data-layer="near" data-anchor="0,0" data-shell="1"><img src="assets/layers/s3-near-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img src="assets/layers/s3-mid-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" style="--x:70%;--y:61.5%;--w:18%;--h:22%" aria-hidden="true"><i class="br"></i><span class="tag"><b>Reported position</b><span>1.4 km from where the ship is</span></span></div></div>
+    <div class="plane z-scene" data-layer="scene"><img data-src="assets/layers/s3-scene-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-near" data-layer="near" data-anchor="0,0" data-shell="1"><img data-src="assets/layers/s3-near-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img data-src="assets/layers/s3-mid-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" style="--x:70%;--y:61.5%;--w:18%;--h:22%" aria-hidden="true"><i class="br"></i><span class="tag"><b>Reported position</b><span>1.4 km from where the ship is</span></span></div></div>
     <div class="copy pos-left">
       <h2 id="h-s3" class="h2" aria-hidden="true">The screen looks fine. The position is wrong.</h2>
       <p aria-hidden="true">A spoofed receiver still shows a confident fix. A node on the quay compares what it hears with what physics allows and records the mismatch as evidence you can hand to an insurer.</p>
@@ -98,9 +98,9 @@
 
   <!-- s4 rooftop node -->
   <section class="scene" id="s4" data-ink="dark" aria-hidden="true">
-    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s4-scene-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img src="assets/layers/s4-mid-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" style="--x:75.5%;--y:46.5%;--w:14.5%;--h:40%" aria-hidden="true"><i class="br"></i><span class="tag mono"><b>One event, sent</b><span>{"class":"spoofing",<span class="brk">"conf":0.91,"bytes":104}</span></span></span></div></div>
-    <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img src="assets/layers/s4-near-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-scene" data-layer="scene"><img data-src="assets/layers/s4-scene-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img data-src="assets/layers/s4-mid-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" style="--x:75.5%;--y:46.5%;--w:14.5%;--h:40%" aria-hidden="true"><i class="br"></i><span class="tag mono"><b>One event, sent</b><span>{"class":"spoofing",<span class="brk">"conf":0.91,"bytes":104}</span></span></span></div></div>
+    <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img data-src="assets/layers/s4-near-3840.webp" alt="" decoding="async" draggable="false"></div>
     <div class="copy pos-upper-left">
       <h2 id="h-s4" class="h2" aria-hidden="true">Terabytes in, one line of evidence out.</h2>
       <p aria-hidden="true">A 20 MHz band sampled as 16-bit I/Q is about 6.9 TB a day. The node keeps the raw RF and sends only events, around 100 bytes each, over a REST API or a webhook.</p>
@@ -109,8 +109,8 @@
 
   <!-- s5 sky -->
   <section class="scene" id="s5" data-ink="light" aria-hidden="true">
-    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s5-scene-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-pin="top" data-drop="below" style="--x:69.5%;--y:24.5%;--w:7%;--h:8%" aria-hidden="true"><i class="br"></i><span class="tag"><b>GPS satellite</b><span>20,200 km up, faint by the time it lands</span></span></div></div>
-    <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img src="assets/layers/s5-near-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-scene" data-layer="scene"><img data-src="assets/layers/s5-scene-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-pin="top" data-drop="below" style="--x:69.5%;--y:24.5%;--w:7%;--h:8%" aria-hidden="true"><i class="br"></i><span class="tag"><b>GPS satellite</b><span>20,200 km up, faint by the time it lands</span></span></div></div>
+    <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img data-src="assets/layers/s5-near-3840.webp" alt="" decoding="async" draggable="false"></div>
     <div class="copy pos-center">
       <h2 id="h-s5" class="h2" aria-hidden="true">Ground first. Orbit when it adds coverage.</h2>
       <p aria-hidden="true">Open GPS and Galileo signals are free to receive, so the first service needs no satellite of our own. An orbit tier on partner platforms comes later, with an in-orbit demo not before 2029.</p>
@@ -119,9 +119,9 @@
 
   <!-- s6 finale -->
   <section class="scene" id="s6" data-ink="light" aria-label="Contact">
-    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s6-scene-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img src="assets/layers/s6-mid-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img src="assets/layers/s6-near-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-scene" data-layer="scene"><img data-src="assets/layers/s6-scene-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img data-src="assets/layers/s6-mid-3840.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img data-src="assets/layers/s6-near-3840.webp" alt="" decoding="async" draggable="false"></div>
     <div class="copy pos-upper-center" id="finale-copy">
       <h2 id="h-s6" class="h2" aria-hidden="true">Host one of the first nodes in 2027.</h2>
       <p aria-hidden="true">The pipeline runs in a simulator today and the bench demonstrator comes next. Telecom masts, port terminals and data-centre roofs are where we want to start.</p>

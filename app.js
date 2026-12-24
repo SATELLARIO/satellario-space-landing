@@ -7,13 +7,13 @@
   const COARSE = matchMedia('(pointer: coarse)').matches;
   const FINE = matchMedia('(pointer: fine)').matches && !RM;
 
-  // exit transitions between scene i and i+1
+  // exit transitions between scene i and i+1: the camera tilts up (1) or down (-1)
   const T = [
-    { a: 0.12, b: 0.17, type: 'tilt', dir: -1 },   // lake to harbour
-    { a: 0.30, b: 0.35, type: 'tilt', dir: -1 },   // harbour to the bridge
-    { a: 0.48, b: 0.53, type: 'tilt', dir: -1 },   // content moves up: camera tilts down
-    { a: 0.66, b: 0.71, type: 'tilt', dir: 1 },    // camera tilts up to the sky
-    { a: 0.84, b: 0.89, type: 'tilt', dir: -1 },
+    { a: 0.12, b: 0.17, dir: -1 },   // lake to harbour
+    { a: 0.30, b: 0.35, dir: -1 },   // harbour to the bridge
+    { a: 0.48, b: 0.53, dir: -1 },   // content moves up: camera tilts down
+    { a: 0.66, b: 0.71, dir: 1 },    // camera tilts up to the sky
+    { a: 0.84, b: 0.89, dir: -1 },
   ];
   const K = { scene: 0, mid: 7, near: 16 };        // outward drift per scene, in vh/vw
   const PTR = { scene: -0.5, mid: 0.9, near: 1.8 }; // pointer parallax, vw (overscan is 5vw)
@@ -37,14 +37,17 @@
     copy: [...el.querySelectorAll('.copy')],
     title: el.querySelector('.cover-title'),
     marks: [...el.querySelectorAll('.mark')],
+    imgs: [...el.querySelectorAll('.plane img')],
+    on: false, loading: null,
   }));
-  const wipes = Object.fromEntries([...stage.querySelectorAll('.z-wipe')].map(w => [w.id, w]));
 
-  // missing layers fall back to CSS (lets the page run before generation)
-  stage.querySelectorAll('.plane img').forEach(img => {
-    const mark = () => { if (!img.naturalWidth) img.parentElement.classList.add('missing'); };
-    if (img.complete) mark(); else { img.addEventListener('error', mark); img.addEventListener('load', mark); }
-  });
+  // Fetch and decode the photographs of one scene. Until a layer is there, or if it fails, its CSS fallback shows
+  const load = s => s.loading || (s.loading = Promise.all(s.imgs.map(img => {
+    const pl = img.parentElement;
+    pl.classList.add('missing');
+    if (img.dataset.src) img.src = img.dataset.src;
+    return img.decode().catch(() => {}).then(() => pl.classList.toggle('missing', !img.naturalWidth));
+  })));
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t * t * (3 - 2 * t);
@@ -53,6 +56,7 @@
   let vh = unit(), lastW = innerWidth;
   let px = 0, py = 0;
   let intro = (RM || SHOT) ? 1 : 0;
+  let live = false; // the loader is gone
 
   function render(p) {
     const vw = innerWidth / 100;
@@ -60,8 +64,10 @@
     scenes.forEach((s, i) => {
       // zero pre-activation before the incoming window; cull once fully covered
       const on = (i === 0 ? true : p > T[i - 1].a) && (i < T.length ? p < T[i].b : true);
-      s.el.classList.toggle('on', on);
-      if (!on) { s.el.style.transform = ''; s.el.style.clipPath = ''; s.planes.forEach(pl => pl.el.style.willChange = ''); s.copy.forEach(c => { c.style.visibility = ''; c.style.opacity = ''; }); return; }
+      if (!on && !s.on) return;
+      if (on !== s.on) { s.on = on; s.el.classList.toggle('on', on); }
+      if (on && live) load(s); // scrolled ahead of the queue
+      if (!on) { s.el.style.transform = ''; s.planes.forEach(pl => pl.el.style.willChange = ''); s.copy.forEach(c => { c.style.visibility = ''; c.style.opacity = ''; }); return; }
       if (p >= s.restA && p < s.restB) ink = s.el.dataset.ink;
       const u = clamp((p - s.start) / (s.end - s.start));
       const exitT = i < T.length ? clamp((p - T[i].a) / (T[i].b - T[i].a)) : 0;
@@ -101,13 +107,12 @@
       }
 
       // scene-level camera moves: incoming side of the previous transition, outgoing side of the next
-      let sy = 0, clip = '';
+      let sy = 0;
       if (i > 0 && p < T[i - 1].b) {
         const tr = T[i - 1], t = clamp((p - tr.a) / (tr.b - tr.a));
-        if (tr.type === 'band') clip = `inset(${clamp(50 + 80 - 160 * t, 0, 100).toFixed(2)}vh 0 0 0)`; // below band centre
-        else sy = -tr.dir * (1 - t) * 100;
+        sy = -tr.dir * (1 - t) * 100;
       }
-      if (i < T.length && p > T[i].a && T[i].type === 'tilt') {
+      if (i < T.length && p > T[i].a) {
         sy = T[i].dir * clamp((p - T[i].a) / (T[i].b - T[i].a)) * 100;
       }
       let op = 1;
@@ -116,20 +121,7 @@
         sy = 0;
       }
       s.el.style.opacity = op < 1 ? op.toFixed(3) : '';
-      s.el.style.clipPath = clip;
       s.el.style.transform = sy ? `translate3d(0,${sy.toFixed(2)}%,0)` : '';
-    });
-
-    // wipe bands ride above both scenes
-    T.forEach(tr => {
-      if (tr.type !== 'band') return;
-      const w = wipes[tr.wipe];
-      if (!w) return;
-      const t = clamp((p - tr.a) / (tr.b - tr.a));
-      const live = p > tr.a && p < tr.b;
-      w.style.visibility = live ? 'visible' : 'hidden';
-      w.style.willChange = live ? 'transform' : '';
-      if (live) w.style.transform = `translate(-50%,-50%) translate3d(0,${(80 - 160 * t).toFixed(2)}vh,0)`;
     });
 
     const showChrome = p > 0.015;
@@ -144,7 +136,7 @@
   const readP = () => (SHOT && qp !== null) ? qp : clamp(scrollY / maxScroll());
   function frame() {
     raf = 0;
-    cur = (SHOT || RM) ? target : cur + (target - cur) * 0.14;
+    cur = (SHOT || RM || !live) ? target : cur + (target - cur) * 0.14;
     if (Math.abs(target - cur) < 0.00005) cur = target;
     render(cur);
     if (cur !== target) raf = requestAnimationFrame(frame);
@@ -171,32 +163,36 @@
     if (e.target.closest('[data-action="top"]')) { e.preventDefault(); scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); }
   });
   document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: maxScroll() }); history.replaceState(null, '', '#contact'); target = cur = 1; render(1); document.querySelector('#s6 .btn').focus({ preventScroll: true }); });
-  if (location.hash === '#contact') requestAnimationFrame(() => scrollTo({ top: maxScroll() }));
 
-  // boot: gate on beat-0 layers
-  const beat0 = [...scenes[0].el.querySelectorAll('img')];
-  const imgReady = img => new Promise(res => {
-    if (img.complete) return res();
-    img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true });
-    setTimeout(res, 6000);
-  });
+  // boot
   if (qp !== null) { if (!SHOT) scrollTo(0, qp * maxScroll()); target = cur = qp; }
-  else { target = cur = readP(); }
+  else {
+    if (location.hash === '#contact') scrollTo(0, maxScroll());
+    target = cur = readP();
+  }
   render(cur);
-  if (SHOT) loader.style.display = 'none';
+  if (SHOT) { scenes.forEach(load); loader.style.display = 'none'; }
 
-  Promise.all(beat0.map(imgReady)).then(() => {
+  // The scene on screen loads alone, so its photographs do not share the connection with five hidden scenes.
+  // The rest follow one scene at a time, nearest first
+  const here = () => { const i = T.findIndex(t => target < (t.a + t.b) / 2); return i < 0 ? scenes.length - 1 : i; };
+  const nextScene = () => scenes.filter(s => !s.loading).sort((a, b) => Math.abs(a.i - here()) - Math.abs(b.i - here()) || b.i - a.i)[0];
+  const atMost = (ms, promise) => Promise.race([promise, new Promise(res => setTimeout(res, ms))]);
+
+  (async () => {
+    // again if the browser restored another scroll position meanwhile
+    for (let s = null; s !== scenes[here()];) { s = scenes[here()]; await atMost(6000, load(s)); }
+    live = true;
     loader.classList.add('gone');
+    setTimeout(() => loader.remove(), 600); // its spinner would keep animating unseen
     if (intro < 1) {
       const t0 = performance.now() + 450;
       const step = now => { intro = clamp((now - t0) / 700); render(cur); if (intro < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }
-    // warm-decode the rest after beat 0
-    stage.querySelectorAll('img').forEach(img => { if (!beat0.includes(img) && img.decode) img.decode().catch(() => {}); });
+    for (let s; (s = nextScene());) await atMost(8000, load(s));
     if (!SHOT) return;
-    const visImgs = [...stage.querySelectorAll('.scene.on img, .z-wipe img')].filter(i => getComputedStyle(i.closest('.plane')).visibility !== 'hidden');
-    Promise.all([...visImgs.map(imgReady), document.fonts.ready]).then(() => {
+    Promise.all([...scenes.map(load), document.fonts.ready]).then(() => {
       render(cur);
       requestAnimationFrame(() => requestAnimationFrame(() => {
         window.__QA_TEXT_BOXES__ = [...document.querySelectorAll('.scene.on h1, .scene.on h2, .scene.on p, .scene.on code, .scene.on .btn, .chrome.show .btn, .chrome.show .wordmark')]
@@ -212,5 +208,5 @@
         document.body.id = 'screenshot-ready';
       }));
     });
-  });
+  })();
 })();

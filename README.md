@@ -36,6 +36,7 @@ assets/og/     — Social preview image
 - Fixed stage over a 900vh scroll track; scenes change with camera-tilt transitions
 - Three parallax planes per scene plus pointer parallax on fine pointers
 - Gold corner-bracket "witness marks" pinned to objects in the photos
+- The scene on screen loads first and alone, the others follow nearest first; a CSS gradient stands in until a photo arrives
 - Honours `prefers-reduced-motion` (crossfades instead of camera moves)
 - Screen-reader copy of the whole story in a visually hidden `<main>`
 - QA helpers: `?p=0.5&screenshot` renders a fixed scroll position
