@@ -94,6 +94,8 @@ a{color:inherit}
 .mark[data-side="left"] .tag::after{content:"";position:absolute;left:100%;top:50%;width:28px;height:2px;background:var(--oro)}
 .mark[data-pin="bottom"] .tag{top:auto;bottom:0}
 .mark[data-pin="bottom"] .tag::after{top:auto;bottom:18px}
+.mark[data-pin="top"] .tag{top:auto;bottom:calc(100% - 20px)}
+.mark[data-pin="top"] .tag::after{top:auto;bottom:10px}
 .mark[data-side="right"] .tag{left:calc(100% + 28px)}
 .mark[data-side="right"] .tag::after{content:"";position:absolute;right:100%;top:50%;width:28px;height:2px;background:var(--oro)}
 
@@ -176,8 +178,6 @@ dialog .cta-row{justify-content:flex-start;margin-bottom:0}
   .mark .tag span{font-size:13px}
   .mark .tag.mono span{font-size:12px}
   .mark .tag.mono .brk{display:block}
-  #s4 .mark{--x:75.5%!important;--y:46.5%!important;--w:14.5%!important;--h:40%!important}
-  #s5 .mark{--y:24.5%!important}
 }
 
 /* phones held upright (and narrow windows) */
