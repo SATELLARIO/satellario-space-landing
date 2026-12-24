@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SATELLARIO. An independent witness for satellite navigation</title>
 <meta name="claude:search" content="A scroll-driven parallax website for SATELLARIO, a GNSS interference detection service. Six layered photographic scenes around Lake Como, a port, a ship bridge, a rooftop and the night sky, with gold corner-bracket marks pinned to objects in the photos. Cinematic one-page startup site, 2.5D parallax storytelling.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
@@ -69,14 +69,14 @@
   <section class="scene" id="s1" data-ink="light" aria-hidden="true">
     <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s1-scene-3840.webp" fetchpriority="high" alt="" decoding="async" draggable="false"></div>
     <div class="plane z-mid" data-layer="mid" data-anchor="-1,1"><img src="assets/layers/s1-mid-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-near" data-layer="near" data-anchor="1,1"><img src="assets/layers/s1-near-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-pin="bottom" style="--x:79.6%;--y:33.5%;--w:7.6%;--h:33.5%" aria-hidden="true"><i class="br"></i><span class="tag"><b>SATELLARIO node</b><span>listening to GPS L1 and Galileo E1</span></span></div></div>
+    <div class="plane z-near" data-layer="near" data-anchor="1,1"><img src="assets/layers/s1-near-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-pin="bottom" data-drop="below" style="--x:79.6%;--y:33.5%;--w:7.6%;--h:33.5%" aria-hidden="true"><i class="br"></i><span class="tag"><b>SATELLARIO node</b><span>listening to GPS L1 and Galileo E1</span></span></div></div>
     <h1 id="cover-title" class="cover-title" aria-hidden="true" data-qa="cover-title">SATELLARIO</h1>
     <p class="cover-line copy" aria-hidden="true" data-qa="cover-line">An independent witness for satellite navigation.</p>
   </section>
 
   <!-- s2 harbour -->
   <section class="scene" id="s2" data-ink="light" aria-hidden="true">
-    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s2-scene-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" style="--x:51.5%;--y:51%;--w:16%;--h:20%" aria-hidden="true"><i class="br"></i><span class="tag"><b>Receiver on board</b><span>takes every signal at face value</span></span></div></div>
+    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s2-scene-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-drop="below" style="--x:51.5%;--y:51%;--w:16%;--h:20%" aria-hidden="true"><i class="br"></i><span class="tag"><b>Receiver on board</b><span>takes every signal at face value</span></span></div></div>
     <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img src="assets/layers/s2-mid-3840.webp" alt="" decoding="async" draggable="false"></div>
     <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img src="assets/layers/s2-near-3840.webp" alt="" decoding="async" draggable="false"></div>
     <div class="copy pos-upper-left">
@@ -99,18 +99,17 @@
   <!-- s4 rooftop node -->
   <section class="scene" id="s4" data-ink="dark" aria-hidden="true">
     <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s4-scene-3840.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img src="assets/layers/s4-mid-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" style="--x:80.5%;--y:45%;--w:12%;--h:35%" aria-hidden="true"><i class="br"></i><span class="tag mono"><b>One event, sent</b><span>{"class":"spoofing","conf":0.91,"bytes":104}</span></span></div></div>
+    <div class="plane z-mid" data-layer="mid" data-anchor="1,1"><img src="assets/layers/s4-mid-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" style="--x:75.5%;--y:46.5%;--w:14.5%;--h:40%" aria-hidden="true"><i class="br"></i><span class="tag mono"><b>One event, sent</b><span>{"class":"spoofing",<span class="brk">"conf":0.91,"bytes":104}</span></span></span></div></div>
     <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img src="assets/layers/s4-near-3840.webp" alt="" decoding="async" draggable="false"></div>
     <div class="copy pos-upper-left">
       <h2 id="h-s4" class="h2" aria-hidden="true">Terabytes in, one line of evidence out.</h2>
       <p aria-hidden="true">A 20 MHz band sampled as 16-bit I/Q is about 6.9 TB a day. The node keeps the raw RF and sends only events, around 100 bytes each, over a REST API or a webhook.</p>
-      <code aria-hidden="true" class="record record-sm" data-qa="record">{"class":"spoofing","conf":0.91,"node":"GE-01","band":"GPS L1","bytes":104}</code>
     </div>
   </section>
 
   <!-- s5 sky -->
   <section class="scene" id="s5" data-ink="light" aria-hidden="true">
-    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s5-scene-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" style="--x:69.5%;--y:17.5%;--w:7%;--h:8%" aria-hidden="true"><i class="br"></i><span class="tag"><b>GPS satellite</b><span>20,200 km up, faint by the time it lands</span></span></div></div>
+    <div class="plane z-scene" data-layer="scene"><img src="assets/layers/s5-scene-3840.webp" alt="" decoding="async" draggable="false"><div class="mark" data-side="left" data-pin="top" data-drop="below" style="--x:69.5%;--y:24.5%;--w:7%;--h:8%" aria-hidden="true"><i class="br"></i><span class="tag"><b>GPS satellite</b><span>20,200 km up, faint by the time it lands</span></span></div></div>
     <div class="plane z-near" data-layer="near" data-anchor="-1,1"><img src="assets/layers/s5-near-3840.webp" alt="" decoding="async" draggable="false"></div>
     <div class="copy pos-center">
       <h2 id="h-s5" class="h2" aria-hidden="true">Ground first. Orbit when it adds coverage.</h2>

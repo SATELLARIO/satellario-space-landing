@@ -4,6 +4,7 @@
   const qs = new URLSearchParams(location.search);
   const SHOT = qs.has('screenshot');
   const RM = qs.get('reducedMotion') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COARSE = matchMedia('(pointer: coarse)').matches;
   const FINE = matchMedia('(pointer: fine)').matches && !RM;
 
   // exit transitions between scene i and i+1
@@ -17,7 +18,10 @@
   const K = { scene: 0, mid: 7, near: 16 };        // outward drift per scene, in vh/vw
   const PTR = { scene: -0.5, mid: 0.9, near: 1.8 }; // pointer parallax, vw (overscan is 5vw)
 
+  // phones: cut-outs drift less while a scene rests, so their plates stay on screen and clear of the copy
+  const small = matchMedia('(max-width: 760px), (max-height: 500px)');
   const stage = document.getElementById('stage');
+  const track = document.getElementById('track');
   const chrome = document.getElementById('chrome');
   const loader = document.getElementById('stage-loader');
   const scenes = [...stage.querySelectorAll('.scene')].map((el, i) => ({
@@ -44,11 +48,14 @@
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t * t * (3 - 2 * t);
+  // one vh as CSS sees it. On phones it does not change while the URL bar collapses, innerHeight does
+  const unit = () => track.offsetHeight / 900 || innerHeight / 100;
+  let vh = unit(), lastW = innerWidth;
   let px = 0, py = 0;
   let intro = (RM || SHOT) ? 1 : 0;
 
   function render(p) {
-    const vh = innerHeight / 100, vw = innerWidth / 100;
+    const vw = innerWidth / 100;
     let ink = 'light';
     scenes.forEach((s, i) => {
       // zero pre-activation before the incoming window; cull once fully covered
@@ -67,12 +74,13 @@
         else if (pl.shell) { sc = 1 + (RM ? 0 : u * 0.05 + ease(exitT) * 0.5); }
         else {
           const [ax, ay] = pl.anchor; // outward only, never inward past the cut edge
-          const d = u * k + (RM ? 0 : ease(exitT) * (pl.kind === 'near' ? 40 : 22));
-          tx += ax * d * vw; ty += ay * d * vh;
+          const drift = u * k * (small.matches ? 0.45 : 1), sink = small.matches && i === 0 ? drift / 3 : drift;
+          const out = RM ? 0 : ease(exitT) * (pl.kind === 'near' ? 40 : 22);
+          tx += ax * (drift + out) * vw; ty += ay * (sink + out) * vh;
         }
         pl.el.style.willChange = 'transform';
         pl.el.style.transform = `translate(-50%,-50%) translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
-        if (pl.shell && !RM) {
+        if (pl.shell && !RM && !COARSE) { // a full-screen animated blur drops frames on phones
           const blur = ease(exitT) * 10;
           pl.el.style.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
         }
@@ -89,7 +97,7 @@
       if (s.title) {
         const t = clamp(p / 0.1);
         s.title.style.opacity = 1 - t;
-        s.title.style.translate = `0 ${(-t * 9).toFixed(2)}dvh`;
+        s.title.style.translate = `0 ${(-t * 9).toFixed(2)}vh`;
       }
 
       // scene-level camera moves: incoming side of the previous transition, outgoing side of the next
@@ -109,7 +117,7 @@
       }
       s.el.style.opacity = op < 1 ? op.toFixed(3) : '';
       s.el.style.clipPath = clip;
-      s.el.style.transform = sy ? `translate3d(0,${sy.toFixed(2)}vh,0)` : '';
+      s.el.style.transform = sy ? `translate3d(0,${sy.toFixed(2)}%,0)` : '';
     });
 
     // wipe bands ride above both scenes
@@ -130,7 +138,7 @@
   }
 
   // scroll -> p
-  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const maxScroll = () => Math.max(1, vh * 800);
   const qp = qs.has('p') ? clamp(parseFloat(qs.get('p')) || 0) : null;
   let target = 0, cur = 0, raf = 0;
   const readP = () => (SHOT && qp !== null) ? qp : clamp(scrollY / maxScroll());
@@ -143,7 +151,15 @@
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener('scroll', () => { target = readP(); kick(); }, { passive: true });
-  addEventListener('resize', () => { target = readP(); cur = target; render(cur); });
+  addEventListener('resize', () => {
+    const u = unit();
+    if (innerWidth === lastW && u === vh) { target = readP(); kick(); return; } // only the URL bar moved
+    const turned = u !== vh;
+    vh = u; lastW = innerWidth;
+    if (turned && !SHOT) scrollTo(0, target * maxScroll()); // rotation: stay on the same scene
+    else target = readP();
+    cur = target; render(cur);
+  });
   if (FINE) addEventListener('pointermove', e => {
     px = (e.clientX / innerWidth - 0.5) * 2; py = (e.clientY / innerHeight - 0.5) * 2; if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(cur); });
   }, { passive: true });
